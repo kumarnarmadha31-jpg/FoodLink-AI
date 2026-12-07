@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodLink AI Assistant</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f3;
+        }
+
+        header {
+            background: #16834a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .chat-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .chat-container h2 {
+            color: #16834a;
+            text-align: center;
+        }
+
+        .chat-container p {
+            text-align: center;
+            color: #666;
+        }
+
+        #chatbox {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            background: #f9fcfa;
+        }
+
+        .user-message {
+            background: #d9f5e3;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: right;
+        }
+
+        .ai-message {
+            background: #edf0f2;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        #message {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .send-btn {
+            background: #16834a;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .send-btn:hover {
+            background: #106638;
+        }
+
+        @media(max-width: 600px) {
+            .chat-container {
+                margin: 20px 12px;
+                padding: 15px;
+            }
+
+            header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>FoodLink AI</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="chat-container">
+
+    <h2>🤖 FoodLink AI Assistant</h2>
+
+    <p>Your smart food donation assistant</p>
+
+    <div id="chatbox">
+
+        <div class="ai-message">
+            <b>FoodLink AI:</b><br>
+            Hello! Welcome to FoodLink AI.
+            How can I help you with food donation?
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Ask about food donation..."
+        >
+
+        <button class="send-btn" onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+async function sendMessage() {
+
+    let input = document.getElementById("message");
+
+    let message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    let chatbox = document.getElementById("chatbox");
+
+    let userText = document.createElement("div");
+
+    userText.className = "user-message";
+
+    userText.textContent = "You: " + message;
+
+    chatbox.appendChild(userText);
+
+    input.value = "";
+
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    try {
+
+        let response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+        let data = await response.json();
+
+        let aiText = document.createElement("div");
+
+        aiText.className = "ai-message";
+
+        aiText.textContent = "FoodLink AI: " + data.reply;
+
+        chatbox.appendChild(aiText);
+
+    } catch (error) {
+
+        let errorText = document.createElement("div");
+
+        errorText.className = "ai-message";
+
+        errorText.textContent =
+            "FoodLink AI: Connection error. Please try again.";
+
+        chatbox.appendChild(errorText);
+
+    }
+
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+}
+
+document.getElementById("message").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+

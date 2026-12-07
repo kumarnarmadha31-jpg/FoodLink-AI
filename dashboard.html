@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - FoodBridge AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>FoodBridge AI</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="form-container">
+    <h2>Welcome, {{ name }}!</h2>
+
+    <h3>Your Role: {{ role }}</h3>
+
+    {% if role == 'Donor' %}
+        <p>Thank you for donating food!</p>
+        <a href="#" class="btn">Donate Food</a>
+    {% elif role == 'NGO' %}
+        <p>Welcome to the NGO dashboard.</p>
+        <a href="#" class="btn">View Available Food</a>
+    {% endif %}
+
+</section>
+
+</body>
+</html>
+

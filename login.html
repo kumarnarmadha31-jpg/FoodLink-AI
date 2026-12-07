@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - FoodLink AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>FoodLink AI</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+    </nav>
+</header>
+
+<section class="form-container">
+    <h2>Welcome Back!</h2>
+    <p>Login to your FoodLink AI account</p>
+
+    <form method="POST">
+        <input type="email" name="email"
+               placeholder="Enter Your Email" required>
+
+        <input type="password" name="password"
+               placeholder="Enter Your Password" required>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="/register">Register Here</a>
+    </p>
+</section>
+
+</body>
+</html>
